@@ -41,7 +41,7 @@ python3 -m unittest discover -s tests -t .
 ```
 
 ## Play in your browser
-The same game, unmodified, runs in a browser tab under [tak](https://github.com/Stephenson-Software/tak)'s console runtime (Python via Pyodide): https://cave.play.danielstephenson.dev, listed with the rest at [danielstephenson.dev/play](https://danielstephenson.dev/play). To build and serve it locally (needs `tak` installed):
+The same game runs in a browser tab under [tak](https://github.com/Stephenson-Software/tak)'s console runtime (Python via Pyodide): https://cave.play.danielstephenson.dev, listed with the rest at [danielstephenson.dev/play](https://danielstephenson.dev/play). On arcade, the game also tells the page how far a player got, which arcade counts without saying who: `entered-cave`, `opened-chest` and `escaped`. To build and serve it locally (needs `tak` installed):
 ```
 python3 web/build_zip.py
 python3 -c "from tak.web.serve import main; main(root='.', title='Cave')"

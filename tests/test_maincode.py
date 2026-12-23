@@ -453,5 +453,32 @@ class TestRunningAsAScript(unittest.TestCase):
 				self.assertNotIn("savefile.txt", os.listdir(gamedirectory.name))
 
 
+class MilestoneTest(GameTestCase):
+
+	def milestones(self, *answers):
+		with mock.patch.object(maincode, "reached") as reached:
+			self.play(*answers)
+		return [call.args[0] for call in reached.call_args_list]
+
+	def test_eachStepIsAnnouncedWhenItIsTaken(self):
+		self.assertEqual(self.milestones("NO", "NO", ""), [])
+		self.assertEqual(self.milestones("NO", "YES", "NO", ""), ["entered-cave"])
+		self.assertEqual(self.milestones("NO", "YES", "YES", "DOWN", ""), ["entered-cave", "opened-chest"])
+		self.assertEqual(self.milestones("NO", "YES", "YES", "LEAVE", ""), ["entered-cave", "opened-chest", "escaped"])
+
+	def test_loadingASaveAnnouncesNothingEarnedBefore(self):
+		self.writesave("thirddecision")
+		self.assertEqual(self.milestones("YES", "DOWN", ""), [])
+
+	def test_reachedTellsThePageAndNeverRaises(self):
+		js = mock.Mock()
+		with mock.patch.dict(sys.modules, {"js": js}):
+			maincode.reached("escaped")
+			js.takArcade.assert_called_once_with('{"kind": "reached", "milestone": "escaped"}')
+			js.takArcade.side_effect = RuntimeError("no page")
+			maincode.reached("escaped")
+		maincode.reached("escaped")
+
+
 if __name__ == "__main__":
 	unittest.main()

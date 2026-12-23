@@ -4,6 +4,16 @@ import sys
 save = os.path.join(os.path.dirname(os.path.abspath(__file__)), "savefile.txt")
 
 #----------------------------------------------------------------
+# Arcade milestones
+def reached(milestone):
+	"""Tell the arcade the player got this far; does nothing anywhere else."""
+	try:
+		import js, json
+		js.takArcade(json.dumps({"kind": "reached", "milestone": milestone}))
+	except Exception:
+		pass
+
+#----------------------------------------------------------------
 # Art
 def cave():
 	print("     _ ")
@@ -48,6 +58,7 @@ def firstdecision():
 	goinside = input("> ").strip().upper()
 		
 	if goinside == "YES":
+		reached("entered-cave")
 		seconddecision()
 
 	elif goinside == "NO":
@@ -69,6 +80,7 @@ def seconddecision():
 	openchest = input("> ").strip().upper()
 		
 	if openchest == "YES":
+		reached("opened-chest")
 		thirddecision()
 		
 	elif openchest == "NO":
@@ -94,6 +106,7 @@ def thirddecision():
 		
 	elif thirdanswer == "LEAVE":
 		print("\nScrew this. You exit the cave, drive home, sit on the couch and crack open a Pepsi. No way to get in trouble here!")
+		reached("escaped")
 		input("\nYou won! Press Enter to exit the program.")
 		sys.exit()
 		
