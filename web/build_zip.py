@@ -26,6 +26,8 @@ with open(os.path.join(ROOT, "web", "index.html"), "w", encoding="utf-8") as out
             entry='maincode.py',
             idbName='cave-files',
             footer='More by Daniel Stephenson &rarr; <a href="https://danielstephenson.dev/play">danielstephenson.dev/play</a>',
+            # What it asks for, as buttons: a phone's player need not type.
+            replies=r"\b(?:YES|NO|DOWN|LEAVE)\b",
         )
     )
 
